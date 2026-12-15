@@ -1,4 +1,6 @@
 
+import express from "express"
+import router from "./src/routes/routes.js"
 import Task, { sequelize } from "./src/models/model.js"
 
 
@@ -14,6 +16,9 @@ function log(message, level = "INFO") {
     console.log(`${icon} [${level}] ${message}`)
 }
 
+const app = express()
+app.use(express.json())
+
 try {
     // Testar a conexão
     await sequelize.authenticate()
@@ -23,15 +28,14 @@ try {
     await sequelize.sync()
     log("Tabelas sincronizadas com sucesso.", "SUCCESS")
 
-    // Criar tarefas
-    await Task.create({
-        title: "Despesa",
-        description: "Despesa caseira para o final do ano"
-    })
+    // Configurar rotas
+    app.use(router)
 
-    // Lstar as tarefas
-    const tasks = await Task.findAll()
-    console.log(tasks.map(task => task.toJSON()))
+    // Iniciar o servidor
+    const PORT = process.env.PORT || 3000
+    app.listen(PORT, () => {
+        log(`Servidor rodando na porta ${PORT}`, "SUCCESS")
+    })
 
 } catch (error) {
     log(error, "ERROR")
