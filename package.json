@@ -5,7 +5,7 @@
   "description": "API REST de gerenciamento de tarefas desenvolvida com Node.js e Express, com foco em rotas, middlewares e arquitetura MVC.",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "nodemon app.js"
   },
   "author": "rngando",
   "license": "ISC",
@@ -13,5 +13,8 @@
     "express": "^5.3.0",
     "sequelize": "^6.37.8",
     "sqlite3": "^6.0.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
   }
 }

@@ -22,11 +22,11 @@ app.use(express.json())
 try {
     // Testar a conexão
     await sequelize.authenticate()
-    log("Conexão estabeleciada!", "SUCCESS")
+    log("\x1b[34m Conexão estabeleciada! \x1b[0m", "SUCCESS")
 
     // Criar tabelas
     await sequelize.sync()
-    log("Tabelas sincronizadas com sucesso.", "SUCCESS")
+    log("\x1b[32m Tabelas sincronizadas com sucesso. \x1b[0m", "SUCCESS")
 
     // Configurar rotas
     app.use(routes)
@@ -34,11 +34,11 @@ try {
     // Iniciar o servidor
     const PORT = process.env.PORT || 3000
     app.listen(PORT, () => {
-        log(`Servidor rodando na porta ${PORT}`, "SUCCESS")
+        log(`\x1b[32m Servidor rodando na porta ${PORT} \x1b[0m`, "SUCCESS")
     })
 
 } catch (error) {
-    log(error, "ERROR")
+    log(`\x1b[31m Erro ao iniciar o servidor: ${error} \x1b[0m`, "ERROR")
 } finally {
     await sequelize.close()
 }
