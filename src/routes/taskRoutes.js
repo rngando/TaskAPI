@@ -24,4 +24,17 @@ routes.post("/api/tasks", async (req, res) => {
     }
 })
 
+routes.get("/api/tasks", async (req, res) => {
+    try {
+        const allTasks = await Task.findAll()
+        return res.status(200).json({ 
+            message: "successfully", 
+            tasks: allTasks
+        })
+    } catch (error) {
+        log(`\x1b[31m Error creating task: ${error} \x1b[0m`, "ERROR")
+        return res.status(500).json({ error: "Failed to create task" })
+    }
+})
+
 export default routes
