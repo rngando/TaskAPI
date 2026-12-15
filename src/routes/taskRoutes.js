@@ -54,4 +54,24 @@ routes.get("/api/tasks/:taskId", async (req, res) => {
     }
 })
 
+routes.put("/api/tasks/:taskId", async (req, res) => {
+    try {
+        const taskId = req.params.taskId
+        const task = await Task.findByPk(taskId)
+        if (!task) {
+            return res.status(404).json({ message: "Task not found" })
+        }
+        const { title, description } = req.body
+        if (!title) title = task.title
+        if (!description) description = task.description
+        
+        await task.update({ title, description })
+        log(`\x1b[32m Task updated successfully \x1b[0m`, "SUCCESS")
+        return res.status(200).json({ message: "Task updated successfully", task: task })
+    } catch (error) {
+        log(`\x1b[31m Error updating task: ${error} \x1b[0m`, "ERROR")
+        return res.status(500).json({ error: "Failed to update task" })
+    }
+})
+
 export default routes
