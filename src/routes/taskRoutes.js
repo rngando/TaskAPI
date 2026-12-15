@@ -32,8 +32,25 @@ routes.get("/api/tasks", async (req, res) => {
             tasks: allTasks
         })
     } catch (error) {
-        log(`\x1b[31m Error creating task: ${error} \x1b[0m`, "ERROR")
-        return res.status(500).json({ error: "Failed to create task" })
+        log(`\x1b[31m Error fetching tasks: ${error} \x1b[0m`, "ERROR")
+        return res.status(500).json({ error: "Failed to fetch tasks" })
+    }
+})
+
+routes.get("/api/tasks/:taskId", async (req, res) => {
+    try {
+        const taskId = req.params.taskId
+        const task = await Task.findByPk(taskId)
+        if (task) {
+            return res.status(200).json({
+                task: task
+            })
+        } return res.status(404).json({
+            message: "Task not found"
+        })
+    } catch (error) {
+        log(`\x1b[31m Error fetching task: ${error} \x1b[0m`, "ERROR")
+        return res.status(500).json({ error: "Failed to fetch task" })
     }
 })
 
