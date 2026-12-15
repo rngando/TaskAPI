@@ -1,7 +1,7 @@
 
 import express from "express"
-import router from "./src/routes/routes.js"
-import Task, { sequelize } from "./src/models/model.js"
+import routes from "./src/routes/taskRoutes.js"
+import { sequelize } from "./src/models/model.js"
 
 
 function log(message, level = "INFO") {
@@ -29,7 +29,7 @@ try {
     log("Tabelas sincronizadas com sucesso.", "SUCCESS")
 
     // Configurar rotas
-    app.use(router)
+    app.use(routes)
 
     // Iniciar o servidor
     const PORT = process.env.PORT || 3000
