@@ -7,15 +7,10 @@ import { log } from "../utils/logger.js"
 const routes = express.Router()
 
 routes.post("/api/tasks", async (req, res) => { // Criar tarefa
-    const title = req.body.title
-    const description = req.body.description
-
-    // log(`\x1b[34m Received task: ${title} - ${description} \x1b[0m`, "INFO")
     try {
-        await Task.create({
-            title,
-            description
-        })
+        const title = req.body.title
+        const description = req.body.description
+        await Task.create({ title, description })
         log(`\x1b[32m Task created successfully \x1b[0m`, "SUCCESS")
         res.status(201).json({ message: "Task created successfully" })
     } catch (error) {
@@ -27,10 +22,7 @@ routes.post("/api/tasks", async (req, res) => { // Criar tarefa
 routes.get("/api/tasks", async (req, res) => { // Listar todas as tarefas
     try {
         const allTasks = await Task.findAll()
-        return res.status(200).json({ 
-            message: "successfully", 
-            tasks: allTasks
-        })
+        return res.status(200).json({ message: "successfully", tasks: allTasks })
     } catch (error) {
         log(`\x1b[31m Error fetching tasks: ${error} \x1b[0m`, "ERROR")
         return res.status(500).json({ error: "Failed to fetch tasks" })
@@ -82,6 +74,23 @@ routes.delete("/api/tasks/:taskId", async (req, res) => { // Deletar uma tarefa
     } catch (error) {
         log(`\x1b[31m Error deleting task: ${error} \x1b[0m`, "ERROR")
         return res.status(500).json({ error: "Failed to delete task" })
+    }
+})
+
+routes.post("/api/tasks/:taskId/completed", async (req, res) => {
+    try {
+        const taskId = req.params.taskId
+        const task = await Task.findByPk(taskId)
+        if (!task) { res.status(404).json({ message: "Task not found" }) }
+        if ( task.completed ) {
+            await task.update({ completed: false })
+            return res.status(200).json({ message: "task not completed", task })
+        } 
+        await task.update({ completed: true })
+        return res.status(200).json({ message: "task completed", task })
+    } catch (error) {
+        log(`\x1b[31m Error completing task: ${error} \x1b[0m`, "ERROR")
+        return res.status(500).json({ message: "Failed to complete task" })
     }
 })
 
