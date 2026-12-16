@@ -42,12 +42,8 @@ routes.get("/api/tasks/:taskId", async (req, res) => { // Consultar uma tarefa
         const taskId = req.params.taskId
         const task = await Task.findByPk(taskId)
         if (task) {
-            return res.status(200).json({
-                task: task
-            })
-        } return res.status(404).json({
-            message: "Task not found"
-        })
+            return res.status(404).json({ message: "Task not found" })
+        } return res.status(200).json({ task: task })
     } catch (error) {
         log(`\x1b[31m Error fetching task: ${error} \x1b[0m`, "ERROR")
         return res.status(500).json({ error: "Failed to fetch task" })
@@ -71,6 +67,21 @@ routes.put("/api/tasks/:taskId", async (req, res) => { // Atualizar uma tarefa
     } catch (error) {
         log(`\x1b[31m Error updating task: ${error} \x1b[0m`, "ERROR")
         return res.status(500).json({ error: "Failed to update task" })
+    }
+})
+
+routes.delete("/api/tasks/:taskId", async (req, res) => { // Deletar uma tarefa
+    try {
+        const taskId = req.params.taskId
+        const task = await Task.findByPk(taskId)
+        if (!task) {
+            return res.status(404).json({ message: "Task not found" })
+        } 
+        await task.destroy()
+        return res.status(200).json({ message: "Task deleted successfully" })
+    } catch (error) {
+        log(`\x1b[31m Error deleting task: ${error} \x1b[0m`, "ERROR")
+        return res.status(500).json({ error: "Failed to delete task" })
     }
 })
 
