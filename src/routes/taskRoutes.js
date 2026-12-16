@@ -77,11 +77,11 @@ routes.delete("/api/tasks/:taskId", async (req, res) => { // Deletar uma tarefa
     }
 })
 
-routes.post("/api/tasks/:taskId/completed", async (req, res) => {
+routes.patch("/api/tasks/:taskId/complete", async (req, res) => {
     try {
         const taskId = req.params.taskId
         const task = await Task.findByPk(taskId)
-        if (!task) { res.status(404).json({ message: "Task not found" }) }
+        if (!task) { return res.status(404).json({ message: "Task not found" }) }
         if ( task.completed ) {
             await task.update({ completed: false })
             return res.status(200).json({ message: "task not completed", task })
