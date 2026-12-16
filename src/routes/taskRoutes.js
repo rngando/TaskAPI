@@ -21,8 +21,15 @@ routes.post("/api/tasks", async (req, res) => { // Criar tarefa
 
 routes.get("/api/tasks", async (req, res) => { // Listar todas as tarefas
     try {
-        const allTasks = await Task.findAll()
-        return res.status(200).json({ message: "successfully", tasks: allTasks })
+        const where = {}
+        if (req.query.completed !== undefined) {
+            if (!["true", "false"].includes(req.query.completed)) {
+                return res.status(400).json({ error: "completed must be 'true' or 'false'" })
+            }
+            where.completed = req.query.completed === "true"
+        }
+        const tasks = await Task.findAll({ where })
+        return res.status(200).json({ message: "successfully", tasks })
     } catch (error) {
         log(`\x1b[31m Error fetching tasks: ${error} \x1b[0m`, "ERROR")
         return res.status(500).json({ error: "Failed to fetch tasks" })
@@ -77,7 +84,7 @@ routes.delete("/api/tasks/:taskId", async (req, res) => { // Deletar uma tarefa
     }
 })
 
-routes.patch("/api/tasks/:taskId/complete", async (req, res) => {
+routes.patch("/api/tasks/:taskId/complete", async (req, res) => { // Marcar tarefa como concluída
     try {
         const taskId = req.params.taskId
         const task = await Task.findByPk(taskId)
@@ -91,6 +98,16 @@ routes.patch("/api/tasks/:taskId/complete", async (req, res) => {
     } catch (error) {
         log(`\x1b[31m Error completing task: ${error} \x1b[0m`, "ERROR")
         return res.status(500).json({ message: "Failed to complete task" })
+    }
+})
+
+routes.delete("/api/tasks/completed", async (req, res) => { // Eliminar todas as tarefas concluídas
+    try {
+        const deletedCount = await Task.destroy({ where: { completed: true } })
+        return res.status(200).json({ message: `${deletedCount} completed tasks deleted successfully` })
+    } catch (error) {
+        log(`\x1b[31m Error deleting completed tasks: ${error} \x1b[0m`, "ERROR")
+        return res.status(500).json({ error: "Failed to delete completed tasks" })
     }
 })
 
