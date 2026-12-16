@@ -6,7 +6,7 @@ import { log } from "../utils/logger.js"
 
 const routes = express.Router()
 
-routes.post("/api/tasks", async (req, res) => {
+routes.post("/api/tasks", async (req, res) => { // Criar tarefa
     const title = req.body.title
     const description = req.body.description
 
@@ -24,7 +24,7 @@ routes.post("/api/tasks", async (req, res) => {
     }
 })
 
-routes.get("/api/tasks", async (req, res) => {
+routes.get("/api/tasks", async (req, res) => { // Listar todas as tarefas
     try {
         const allTasks = await Task.findAll()
         return res.status(200).json({ 
@@ -37,7 +37,7 @@ routes.get("/api/tasks", async (req, res) => {
     }
 })
 
-routes.get("/api/tasks/:taskId", async (req, res) => {
+routes.get("/api/tasks/:taskId", async (req, res) => { // Consultar uma tarefa
     try {
         const taskId = req.params.taskId
         const task = await Task.findByPk(taskId)
@@ -54,7 +54,7 @@ routes.get("/api/tasks/:taskId", async (req, res) => {
     }
 })
 
-routes.put("/api/tasks/:taskId", async (req, res) => {
+routes.put("/api/tasks/:taskId", async (req, res) => { // Atualizar uma tarefa
     try {
         const taskId = req.params.taskId
         const task = await Task.findByPk(taskId)
