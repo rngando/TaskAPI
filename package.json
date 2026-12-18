@@ -5,7 +5,7 @@
   "description": "API REST de gerenciamento de tarefas desenvolvida com Node.js e Express, com foco em rotas, middlewares e arquitetura MVC.",
   "main": "index.js",
   "scripts": {
-    "dev": "nodemon app.js"
+    "dev": "nodemon index.js"
   },
   "author": "rngando",
   "license": "ISC",

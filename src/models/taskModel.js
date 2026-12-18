@@ -1,12 +1,7 @@
 
-import {Sequelize, DataTypes } from "sequelize";
+import { DataTypes } from "sequelize";
+import { sequelize } from "../config/database.js";
 
-
-const sequelize = new Sequelize({
-    dialect: "sqlite",
-    storage: "./database.db",
-    logging: false
-});
 
 const Task = sequelize.define("Tasks", {
     id: {
@@ -37,5 +32,4 @@ const Task = sequelize.define("Tasks", {
 });
 
 
-export { sequelize };
-export default Task;
+export default Task
